@@ -147,7 +147,7 @@ test('Summary excludes unsaved attendance, computes rates and retains distinct e
 });
 test('Per-lesson absence and equipment view returns only the three requested exceptions',()=>{
   const d=fixture(),s=lesson(d,'2026-10-01');s.attendance.s1={...blankAttendance(),absent:true};s.attendance.s2={...blankAttendance(),clothes:true,shoes:true};
-  assert.deepEqual(attendanceExceptions(d,s),{absent:['Åsa Öberg'],clothes:['Amir Andersson'],shoes:['Amir Andersson']});
+  assert.deepEqual(attendanceExceptions(d,s),{absent:['Åsa Öberg'],clothes:['Amir Andersson'],injured:[],shoes:['Amir Andersson']});
 });
 test('Exports respect chosen columns, date and class filters and do not grade absent pupils',()=>{
   const d=fixture(),s=lesson(d,'2026-10-01');s.attendance.s1.absent=true;const rows=exportRows(d,{from:'2026-10-01',to:'2026-10-01',classId:'c1'},['last','first','grade','late']);assert.equal(rows.length,3);assert.deepEqual(rows.find(r=>r[0]==='Öberg'),['Öberg','Åsa','',0]);assert.equal(exportRows(d,{from:'2026-10-02'},['first']).length,1);
